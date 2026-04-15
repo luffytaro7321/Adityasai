@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus - Connect, share, and discover. The next generation social media platform.">
+  <title>Nexus — Connect Your World</title>
+  <link rel="icon" href="assets/images/nexus-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========= PAGE TRANSITION ========= -->
+  <div class="page-transition" id="pageTransition">
+    <div class="transition-loader">
+      <div class="loader-ring"></div>
+    </div>
+  </div>
+
+  <!-- ========= LOGIN PAGE ========= -->
+  <div class="login-page" id="loginPage">
+    <!-- Background Orbs -->
+    <div class="bg-orbs">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Left Brand Section -->
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="logo-container">
+          <img src="assets/images/nexus-logo.png" alt="Nexus Logo">
+        </div>
+        <h1><span class="gradient-text">Nexus</span></h1>
+        <p>Connect, share, and discover what's happening in your world.</p>
+      </div>
+      <div class="login-features">
+        <div class="login-feature">
+          <div class="feature-icon">🌐</div>
+          <div class="feature-text">
+            <h3>Global Community</h3>
+            <p>Connect with millions of people worldwide</p>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-text">
+            <h3>Privacy First</h3>
+            <p>Your data, your rules. End-to-end encryption</p>
+          </div>
+        </div>
+        <div class="login-feature">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <h3>Real-time Updates</h3>
+            <p>Stay informed with instant notifications</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Login Form Section -->
+    <div class="login-right">
+      <div class="login-card glass-strong">
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in to continue your journey</p>
+
+        <!-- Auth Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" data-tab="login">Sign In</button>
+          <button class="auth-tab" id="signupTab" data-tab="signup">Sign Up</button>
+        </div>
+
+        <!-- Form Message -->
+        <div class="form-message" id="formMessage"></div>
+
+        <!-- Login Form -->
+        <form class="auth-form" id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <span class="form-icon">📧</span>
+            <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <span class="form-icon">🔑</span>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="password-toggle" id="toggleLoginPassword" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <div class="form-extras">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe" checked>
+              Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span>Sign In →</span>
+          </button>
+        </form>
+
+        <!-- Signup Form (hidden by default) -->
+        <form class="auth-form" id="signupForm" style="display: none;">
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <span class="form-icon">👤</span>
+            <input type="text" id="signupName" class="form-input" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <span class="form-icon">📧</span>
+            <input type="email" id="signupEmail" class="form-input" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <span class="form-icon">🔑</span>
+            <input type="password" id="signupPassword" class="form-input" placeholder="Create a strong password" required>
+            <button type="button" class="password-toggle" id="toggleSignupPassword" aria-label="Toggle password visibility">👁️</button>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <span class="form-icon">🔑</span>
+            <input type="password" id="signupConfirm" class="form-input" placeholder="Confirm your password" required>
+          </div>
+          <button type="submit" class="btn-primary" id="signupBtn">
+            <span>Create Account 🚀</span>
+          </button>
+        </form>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-logins">
+          <button class="social-btn" id="googleLogin">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="social-btn" id="githubLogin">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= NEWS FEED PAGE ========= -->
+  <div class="feed-page" id="feedPage" style="display: none;">
+
+    <!-- Top Navigation -->
+    <nav class="top-nav" id="topNav">
+      <div class="nav-left">
+        <a href="#" class="nav-logo" id="navLogo">
+          <img src="assets/images/nexus-logo.png" alt="Nexus">
+          <span class="gradient-text">Nexus</span>
+        </a>
+        <div class="nav-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="navSearchInput" placeholder="Search Nexus..." autocomplete="off">
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="navHomeBtn" title="Home">🏠</button>
+        <button class="nav-icon-btn" id="navMessagesBtn" title="Messages">
+          💬
+          <span class="badge">3</span>
+        </button>
+        <button class="nav-icon-btn" id="navNotifBtn" title="Notifications">
+          🔔
+          <span class="badge">7</span>
+        </button>
+        <div class="nav-avatar" id="navAvatar">
+          <img src="assets/images/avatar2.png" alt="Your Profile">
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Feed Layout -->
+    <main class="feed-layout">
+
+      <!-- Left Sidebar -->
+      <aside class="sidebar-left">
+        <div class="sidebar-profile glass">
+          <div class="sidebar-avatar">
+            <img src="assets/images/avatar2.png" alt="Alex Chen">
+          </div>
+          <h3>Alex Chen</h3>
+          <p>@alexchen</p>
+          <div class="sidebar-stats">
+            <div class="sidebar-stat">
+              <span class="stat-number gradient-text">1.2K</span>
+              <span class="stat-label">Posts</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="stat-number gradient-text">24.5K</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="sidebar-stat">
+              <span class="stat-number gradient-text">892</span>
+              <span class="stat-label">Following</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav glass">
+          <div class="sidebar-nav-item active" data-nav="feed">
+            <span class="nav-emoji">🏠</span>
+            <span>Home Feed</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="explore">
+            <span class="nav-emoji">🔥</span>
+            <span>Explore</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="notifications">
+            <span class="nav-emoji">🔔</span>
+            <span>Notifications</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="messages">
+            <span class="nav-emoji">💬</span>
+            <span>Messages</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="bookmarks">
+            <span class="nav-emoji">🔖</span>
+            <span>Bookmarks</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="communities">
+            <span class="nav-emoji">👥</span>
+            <span>Communities</span>
+          </div>
+          <div class="sidebar-nav-item" data-nav="settings">
+            <span class="nav-emoji">⚙️</span>
+            <span>Settings</span>
+          </div>
+          <div class="sidebar-nav-item" id="logoutBtn" data-nav="logout">
+            <span class="nav-emoji">🚪</span>
+            <span>Log Out</span>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Center Feed -->
+      <section class="feed-center">
+
+        <!-- Stories -->
+        <div class="stories-container glass">
+          <div class="stories-row">
+            <div class="story-item" id="addStory">
+              <div class="story-avatar-ring">
+                <div class="story-add"><span>+</span></div>
+              </div>
+              <span class="story-name">Your Story</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="assets/images/avatar3.png" alt="Sarah">
+              </div>
+              <span class="story-name">Sarah K.</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="James">
+              </div>
+              <span class="story-name">James L.</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Emma">
+              </div>
+              <span class="story-name">Emma W.</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="David">
+              </div>
+              <span class="story-name">David R.</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Lisa">
+              </div>
+              <span class="story-name">Lisa M.</span>
+            </div>
+            <div class="story-item">
+              <div class="story-avatar-ring">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Mike">
+              </div>
+              <span class="story-name">Mike T.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create Post -->
+        <div class="create-post glass" id="createPostTrigger">
+          <div class="create-post-top">
+            <div class="create-post-avatar">
+              <img src="assets/images/avatar2.png" alt="You">
+            </div>
+            <div class="create-post-input" id="createPostInput">What's on your mind, Alex?</div>
+          </div>
+          <div class="create-post-actions">
+            <button class="create-action-btn" id="createPhotoBtn">
+              <span class="action-emoji">📷</span>
+              <span>Photo</span>
+            </button>
+            <button class="create-action-btn" id="createVideoBtn">
+              <span class="action-emoji">🎥</span>
+              <span>Video</span>
+            </button>
+            <button class="create-action-btn" id="createPollBtn">
+              <span class="action-emoji">📊</span>
+              <span>Poll</span>
+            </button>
+            <button class="create-action-btn" id="createEventBtn">
+              <span class="action-emoji">📅</span>
+              <span>Event</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feed Posts -->
+        <article class="feed-post glass" id="post1">
+          <div class="post-header">
+            <div class="post-avatar">
+              <img src="assets/images/avatar3.png" alt="Sarah Kim">
+            </div>
+            <div class="post-user-info">
+              <span class="post-username">Sarah Kim <span class="verified-badge">✓</span></span>
+              <span class="post-meta">Product Designer · 2h ago · 🌍</span>
+            </div>
+            <button class="post-more-btn" aria-label="More options">⋯</button>
+          </div>
+          <div class="post-content">
+            <p class="post-text">
+              Just shipped a major redesign for our dashboard! 🎨✨ The team worked incredibly hard on this one. Really proud of what we've accomplished together. 
+              <span class="hashtag">#Design</span> <span class="hashtag">#ProductDesign</span> <span class="hashtag">#UI</span>
+            </p>
+          </div>
+          <img class="post-image" src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=500&fit=crop" alt="Dashboard redesign" loading="lazy">
+          <div class="post-engagement">
+            <div class="post-likes-preview">
+              <div class="post-likes-avatars">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&h=40&fit=crop&crop=face" alt="">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=40&h=40&fit=crop&crop=face" alt="">
+              </div>
+              <span>Liked by <strong>James</strong> and <strong>842 others</strong></span>
+            </div>
+            <span>64 comments</span>
+          </div>
+          <div class="post-actions-bar">
+            <button class="post-action-btn" data-action="like" id="likeBtn1">
+              <span class="action-icon">♡</span>
+              <span>Like</span>
+            </button>
+            <button class="post-action-btn" data-action="comment" id="commentBtn1">
+              <span class="action-icon">💬</span>
+              <span>Comment</span>
+            </button>
+            <button class="post-action-btn" data-action="share" id="shareBtn1">
+              <span class="action-icon">↗</span>
+              <span>Share</span>
+            </button>
+            <button class="post-action-btn" data-action="save" id="saveBtn1">
+              <span class="action-icon">🔖</span>
+              <span>Save</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="feed-post glass" id="post2">
+          <div class="post-header">
+            <div class="post-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="James Lee">
+            </div>
+            <div class="post-user-info">
+              <span class="post-username">James Lee <span class="verified-badge">✓</span></span>
+              <span class="post-meta">Software Engineer · 4h ago · 🌍</span>
+            </div>
+            <button class="post-more-btn" aria-label="More options">⋯</button>
+          </div>
+          <div class="post-content">
+            <p class="post-text">
+              Had the most amazing weekend hiking trip! 🏔️ Nature has this incredible way of resetting your perspective. Sometimes you need to disconnect to reconnect. 🌿
+              <span class="hashtag">#Nature</span> <span class="hashtag">#Hiking</span> <span class="hashtag">#Weekend</span>
+            </p>
+          </div>
+          <img class="post-image" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&h=500&fit=crop" alt="Mountain hiking" loading="lazy">
+          <div class="post-engagement">
+            <div class="post-likes-preview">
+              <div class="post-likes-avatars">
+                <img src="assets/images/avatar3.png" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" alt="">
+              </div>
+              <span>Liked by <strong>Sarah</strong> and <strong>1.2K others</strong></span>
+            </div>
+            <span>128 comments</span>
+          </div>
+          <div class="post-actions-bar">
+            <button class="post-action-btn" data-action="like" id="likeBtn2">
+              <span class="action-icon">♡</span>
+              <span>Like</span>
+            </button>
+            <button class="post-action-btn" data-action="comment" id="commentBtn2">
+              <span class="action-icon">💬</span>
+              <span>Comment</span>
+            </button>
+            <button class="post-action-btn" data-action="share" id="shareBtn2">
+              <span class="action-icon">↗</span>
+              <span>Share</span>
+            </button>
+            <button class="post-action-btn" data-action="save" id="saveBtn2">
+              <span class="action-icon">🔖</span>
+              <span>Save</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="feed-post glass" id="post3">
+          <div class="post-header">
+            <div class="post-avatar">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Emma Watson">
+            </div>
+            <div class="post-user-info">
+              <span class="post-username">Emma Watson</span>
+              <span class="post-meta">Travel Blogger · 6h ago · 🌍</span>
+            </div>
+            <button class="post-more-btn" aria-label="More options">⋯</button>
+          </div>
+          <div class="post-content">
+            <p class="post-text">
+              Coffee, code, and conversations ☕💻 There's something magical about working from a local café. The ambient noise is somehow the perfect productivity soundtrack. What's your favorite work spot?
+              <span class="hashtag">#RemoteWork</span> <span class="hashtag">#CafeLife</span> <span class="hashtag">#Productivity</span>
+            </p>
+          </div>
+          <img class="post-image" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=500&fit=crop" alt="Coffee and laptop" loading="lazy">
+          <div class="post-engagement">
+            <div class="post-likes-preview">
+              <div class="post-likes-avatars">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="">
+                <img src="assets/images/avatar2.png" alt="" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+              </div>
+              <span>Liked by <strong>Mike</strong> and <strong>567 others</strong></span>
+            </div>
+            <span>89 comments</span>
+          </div>
+          <div class="post-actions-bar">
+            <button class="post-action-btn" data-action="like" id="likeBtn3">
+              <span class="action-icon">♡</span>
+              <span>Like</span>
+            </button>
+            <button class="post-action-btn" data-action="comment" id="commentBtn3">
+              <span class="action-icon">💬</span>
+              <span>Comment</span>
+            </button>
+            <button class="post-action-btn" data-action="share" id="shareBtn3">
+              <span class="action-icon">↗</span>
+              <span>Share</span>
+            </button>
+            <button class="post-action-btn" data-action="save" id="saveBtn3">
+              <span class="action-icon">🔖</span>
+              <span>Save</span>
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar-right">
+
+        <!-- Trending -->
+        <div class="trending-card glass">
+          <h3>🔥 Trending Now</h3>
+          <div class="trending-item">
+            <span class="trending-category">Technology</span>
+            <p class="trending-topic">#AIRevolution</p>
+            <span class="trending-count">52.4K posts</span>
+          </div>
+          <div class="trending-item">
+            <span class="trending-category">Design</span>
+            <p class="trending-topic">#DesignSystem2026</p>
+            <span class="trending-count">31.8K posts</span>
+          </div>
+          <div class="trending-item">
+            <span class="trending-category">Sports</span>
+            <p class="trending-topic">#ChampionsLeague</p>
+            <span class="trending-count">98.2K posts</span>
+          </div>
+          <div class="trending-item">
+            <span class="trending-category">Entertainment</span>
+            <p class="trending-topic">#NewAlbumDrop</p>
+            <span class="trending-count">45.1K posts</span>
+          </div>
+        </div>
+
+        <!-- News -->
+        <div class="news-card glass">
+          <h3>📰 Latest News</h3>
+          <div class="news-item">
+            <span class="news-source">TechCrunch</span>
+            <p class="news-title">Next-gen AI models are transforming creative industries overnight</p>
+            <span class="news-time">25 min ago</span>
+          </div>
+          <div class="news-item">
+            <span class="news-source">The Verge</span>
+            <p class="news-title">Major tech companies announce joint sustainability initiative</p>
+            <span class="news-time">1h ago</span>
+          </div>
+          <div class="news-item">
+            <span class="news-source">Bloomberg</span>
+            <p class="news-title">Global markets rally on positive economic outlook</p>
+            <span class="news-time">2h ago</span>
+          </div>
+          <div class="news-item">
+            <span class="news-source">Wired</span>
+            <p class="news-title">The future of remote work: What the data really shows</p>
+            <span class="news-time">3h ago</span>
+          </div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="suggestions-card glass">
+          <h3>People you may know</h3>
+          <div class="suggestion-item">
+            <div class="suggestion-avatar">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="David">
+            </div>
+            <div class="suggestion-info">
+              <p class="suggestion-name">David Rivera</p>
+              <p class="suggestion-handle">@davidrivera</p>
+            </div>
+            <button class="follow-btn" id="followDavid">Follow</button>
+          </div>
+          <div class="suggestion-item">
+            <div class="suggestion-avatar">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Lisa">
+            </div>
+            <div class="suggestion-info">
+              <p class="suggestion-name">Lisa Morgan</p>
+              <p class="suggestion-handle">@lisamorgan</p>
+            </div>
+            <button class="follow-btn" id="followLisa">Follow</button>
+          </div>
+          <div class="suggestion-item">
+            <div class="suggestion-avatar">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" alt="Mike">
+            </div>
+            <div class="suggestion-info">
+              <p class="suggestion-name">Mike Thompson</p>
+              <p class="suggestion-handle">@mikethompson</p>
+            </div>
+            <button class="follow-btn" id="followMike">Follow</button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- ========= CREATE POST MODAL ========= -->
+  <div class="modal-overlay" id="createPostModal">
+    <div class="modal-content glass-strong">
+      <div class="modal-header">
+        <h2>Create Post</h2>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <textarea class="modal-textarea" id="modalTextarea" placeholder="What's happening?" maxlength="500"></textarea>
+      <div class="modal-actions">
+        <div class="modal-media-btns">
+          <button class="modal-media-btn" title="Add photo">📷</button>
+          <button class="modal-media-btn" title="Add video">🎥</button>
+          <button class="modal-media-btn" title="Add GIF">🎞️</button>
+          <button class="modal-media-btn" title="Add emoji">😊</button>
+        </div>
+        <button class="modal-post-btn" id="publishPostBtn" disabled>Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
